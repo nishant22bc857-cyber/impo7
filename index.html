@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Girlfriend Day! ❤️</title>
+    <style>
+        :root {
+            --gradient-bg: linear-gradient(135deg, #ff758c 0%, #ff7eb3 50%, #fda085 100%);
+            --primary: #ff2a5f;
+            --secondary: #ff758c;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text: #2d3436;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--gradient-bg);
+            background-attachment: fixed;
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Floating Colorful Elements */
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart-bg span {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            animation: floatUp 7s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0.9; }
+            50% { transform: translateY(-55vh) rotate(180deg) scale(1.2); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg) scale(0.8); opacity: 0; }
+        }
+
+        /* Top Music Banner */
+        .music-bar {
+            background: linear-gradient(90deg, #ff416c, #ff4b2b);
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 10;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
+        }
+
+        .music-info {
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        /* Main Container Layout */
+        main {
+            position: relative;
+            z-index: 5;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .page {
+            display: none;
+            width: 100%;
+            max-width: 650px;
+            animation: pageIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes pageIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Glass Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        h1, h2 {
+            color: #ff2a5f;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 1em;
+            color: #4b4b4b;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 30px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 65, 108, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 25px rgba(255, 65, 108, 0.6);
+        }
+
+        input[type="text"], input[type="date"], select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ff758c;
+            border-radius: 12px;
+            outline: none;
+            font-family: inherit;
+            background: #fff;
+            font-size: 1em;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        /* Custom Popup Overlay */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .popup-box {
+            background: #fff;
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 3px solid #ff758c;
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Timeline Styles */
+        .timeline-container {
+            position: relative;
+            padding-left: 30px;
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 5px;
+            bottom: 5px;
+            width: 4px;
+            background: #ff758c;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+            background: #fff5f7;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #ffd1d8;
+        }
+
+        .timeline-item::before {
+            content: '❤️';
+            position: absolute;
+            left: -27px;
+            top: 15px;
+            font-size: 14px;
+        }
+
+        .timeline-img {
+            width: 100%;
+            max-height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        /* Scratch / Reveal Cards */
+        .reveal-box {
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 10px 0;
+            cursor: pointer;
+            user-select: none;
+            font-weight: bold;
+            color: #d63031;
+            box-shadow: 0 4px 10px rgba(253, 203, 110, 0.3);
+        }
+
+        .reveal-box.revealed {
+            background: linear-gradient(135deg, #55efc4, #00b894);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Background Hearts -->
+    <div class="heart-bg" id="heartContainer"></div>
+
+    <!-- Music Banner -->
+    <div class="music-bar">
+        <div class="music-info">🎶 Her Favorite Song Playlist Vibe</div>
+        <audio controls loop style="height: 32px; border-radius: 20px;">
+            <source src="yyy.mp3" type="audio/mpeg">
+            Your browser does not support audio element.
+        </audio>
+    </div>
+
+    <!-- Custom Popup Modal -->
+    <div id="customPopup" class="popup-overlay">
+        <div class="popup-box">
+            <h3 id="popupTitle" style="color: #ff2a5f; margin-bottom: 10px;">Cute Note ✨</h3>
+            <p id="popupText" style="margin-bottom: 20px;">Message goes here...</p>
+            <button class="btn" onclick="closePopup()">Close & Continue 💕</button>
+        </div>
+    </div>
+
+    <main>
+        <!-- PAGE 1: Intro & Password Gate -->
+        <div id="page1" class="page active">
+            <div class="card">
+                <h1>Hey Special Girl... 💌</h1>
+                <p>Today is Girlfriend Day! Since you reminded me with the sweetest voice note, I wanted to build something entirely for you.</p>
+                <p style="font-size: 0.9em; color: #666;"><b>Hint:</b> Enter the date we first started talking (Format: DD/MM/YYYY or DD-MM-YYYY)</p>
+                
+                <input type="text" id="passInput" placeholder="Enter date (e.g., 07/06/2026)">
+                <button class="btn" onclick="checkPassword()">Unlock Surprise ✨</button>
+            </div>
+        </div>
+
+        <!-- PAGE 2: Voice Note Intro -->
+        <div id="page2" class="page">
+            <div class="card">
+                <h1>A Little Intro From Me 🎙️</h1>
+                <p>Before you dive into the rest of this little universe I made for you, listen to this short voice note I recorded just for today!</p>
+                
+                <!-- Upload your intro voice note here -->
+                <audio controls style="width: 100%; margin: 15px 0;">
+                    <source src="wwww.mp3" type="audio/mpeg">
+                </audio>
+                
+                <button class="btn" onclick="nextPage('page3')">Next: Our Timeline 📖</button>
+            </div>
+        </div>
+
+        <!-- PAGE 3: Timeline (7 Moments) -->
+        <div id="page3" class="page">
+            <div class="card">
+                <h2>Our Story Timeline 🕰️</h2>
+                <p>Scroll down to see our milestones together!</p>
+                
+                <div class="timeline-container">
+                    <!-- Milestone 1 -->
+                    <div class="timeline-item">
+                        <small style="color: #ff2a5f; font-weight: bold;">07/06/2026 - 10:48 PM</small>
+                        <p><b>The First Text:</b> When our chat history officially started.</p>
+                        <img src="firsttext.jpg" class="timeline-img" alt="Memory 1">
+                    </div>
+                    <!-- Milestone 2 -->
+                    <div class="timeline-item">
+                        <small style="color: #ff2a5f; font-weight: bold;">07/06/2026 - 11:56 PM</small>
+                        <p><b>The First Voice Note:</b> aai ho kaha se gori 💖💖.</p>
+                        <img src="firstvn.jpg" class="timeline-img" alt="Memory 2">
+                    </div>
+                    <!-- Milestone 3 -->
+                    <div class="timeline-item">
+                        <small style="color: #ff2a5f; font-weight: bold;">07/08/2026 - 11:30 PM</small>
+                        <p><b>Frist Cute Fight:</b> How Dare i said u cringe.</p>
+                        <img src="cringe.jpg" class="timeline-img" alt="Memory 3">
+                    </div>
+                    <!-- Milestone 4 -->
+                    <div class="timeline-item">
+                        <small style="color: #ff2a5f; font-weight: bold;">07/09/2026 - 03:06 AM</small>
+                        <p><b>You Did Face Reveal:</b> awwww u cutee .</p>
+                        <img src="fr.jpg" class="timeline-img" alt="Memory 4">
+                    </div>
+                    <!-- Milestone 5 -->
+                    <div class="timeline-item">
+                        <small style="color: #ff2a5f; font-weight: bold;">25/06/2026 - 09:00 PM</small>
+                        <p><b>Spotify Blend:</b> 96% we do vibe grt.</p>
+                        <img src="spotify.jpg" class="timeline-img" alt="Memory 5">
+                    </div>
+                    <!-- Milestone 6 -->
+                    <div class="timeline-item">
+                        <small style="color: #ff2a5f; font-weight: bold;">19/06/2026 - 08:20 PM</small>
+                        <p><b>VC Nights:</b> the time i got addicted to ur laugh .</p>
+                        <img src="vn.jpg" class="timeline-img" alt="Memory 6">
+                    </div>
+                    <!-- Milestone 7 -->
+                    <div class="timeline-item">
+                        <small style="color: #ff2a5f; font-weight: bold;">01/08/2026 - idk when i will complete it</small>
+                        <p><b>Girlfriend Day:</b> The moment this interactive page came to life!</p>
+                        <img src="fgday.jpg" class="timeline-img" alt="Memory 7">
+                    </div>
+                </div>
+
+                <button class="btn" onclick="nextPage('page4')">Next: Truth or Dare 🎯</button>
+            </div>
+        </div>
+
+        <!-- PAGE 4: Truth or Dare Challenge -->
+        <div id="page4" class="page">
+            <div class="card">
+                <h2>Truth or Dare Challenge 🎯</h2>
+                <p>Complete this challenge to unlock the next level!</p>
+                
+                <div style="background: #fff0f3; padding: 15px; border-radius: 12px; margin: 15px 0; border: 1px dashed #ff2a5f;">
+                    <p><b>Dare:</b> Send a funny potato snap right now! 🥔📸</p>
+                    <p><b>Truth:</b> Do you like me more than Lili lol? 🤔</p>
+                </div>
+
+                <label>Your Answer / Confession:</label>
+                <textarea id="truthAnswer" rows="3" placeholder="Type your answer here..."></textarea>
+
+                <button class="btn" onclick="validateTruthDare()">Submit & Proceed 💕</button>
+            </div>
+        </div>
+
+        <!-- PAGE 5: Secret Compliments -->
+        <div id="page5" class="page">
+            <div class="card">
+                <h2>Things I Love About You 💌</h2>
+                <div class="reveal-box" onclick="reveal(this, 'Your laugh is completely contagious and instantly brightens my worst days! ✨')">Tap to reveal secret #1 ✨</div>
+                <div class="reveal-box" onclick="reveal(this, 'You make even the quietest conversations feel deeply exciting and special. 💖')">Tap to reveal secret #2 ✨</div>
+                <div class="reveal-box" onclick="reveal(this, 'I secretly look forward to your voice notes all day long. 🎧')">Tap to reveal secret #3 ✨</div>
+
+                <button class="btn" onclick="nextPage('page6')">Next: Mini Quiz 🧠</button>
+            </div>
+        </div>
+
+        <!-- PAGE 6: Mini Quiz Game -->
+        <div id="page6" class="page">
+            <div class="card" id="quizContainer">
+                <!-- Question content injected dynamically via JS -->
+            </div>
+        </div>
+
+        <!-- PAGE 7: Status Meter Animation -->
+        <div id="page7" class="page">
+            <div class="card">
+                <h2>Relationship Status Meter ⏳</h2>
+                <p>Calculating our bond...</p>
+                
+                <div style="background: #dfe6e9; border-radius: 25px; overflow: hidden; margin: 25px 0; padding: 3px;">
+                    <div id="meterBar" style="width: 0%; background: linear-gradient(90deg, #ff416c, #ff4b2b); padding: 12px; color: white; font-weight: bold; border-radius: 20px; transition: width 4s ease-in-out;">
+                        0%
+                    </div>
+                </div>
+
+                <button id="meterNextBtn" class="btn" style="display:none;" onclick="nextPage('page8')">Next: Vouchers 🎟️</button>
+            </div>
+        </div>
+
+        <!-- PAGE 8: Digital Vouchers -->
+        <div id="page8" class="page">
+            <div class="card">
+                <h2>Redeemable Vouchers 🎟️</h2>
+                
+                <div style="border-bottom: 2px dashed #ff758c; padding-bottom: 15px; margin-bottom: 15px;">
+                    <p><b>1x Late Night Call Session</b></p>
+                    <button class="btn" onclick="showPopup('Voucher Redeemed! 📱', 'Take a screenshot of this and send it to me right now for your call!')">Redeem Voucher</button>
+                </div>
+                <div>
+                    <p><b>1x Coffee & Favorite Snack Date</b></p>
+                    <button class="btn" onclick="showPopup('Voucher Redeemed! ☕', 'Name the time and place—your favorite snack is on me!')">Redeem Voucher</button>
+                </div>
+
+                <button class="btn" style="margin-top: 25px;" onclick="nextPage('page9')">Next: Date Game 🎮</button>
+            </div>
+        </div>
+
+        <!-- PAGE 9: Choice Game & Direct Email Submission -->
+        <div id="page9" class="page">
+            <div class="card">
+                <h2>Our Next Date Game 🎮</h2>
+                <p>Make your choices below and hit submit to send everything directly to Nishant's email!</p>
+                
+                <form action="https://formsubmit.co/nishant.22bc857@gmail.com" method="POST">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_subject" value="Girlfriend Day Choices & Answers! 🎉">
+                    
+                    <div>
+                        <label>1. Choice between them:</label>
+                        <select name="Choice 1 (Imperio vs Akku)" required>
+                            <option value="Imperio">Imperio</option>
+                            <option value="Akku">Akku</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>2. Choose between them:</label>
+                        <select name="Choice 2 (VC vs Lockup)" required>
+                            <option value="VC with Imperio at 8 pm">VC with Imperio at 8 pm</option>
+                            <option value="Lockup at 8 pm">Lockup at 8 pm</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>3. If we date where u want to go:</label>
+                        <input type="text" name="Date Location" placeholder="Enter your dream date spot..." required>
+                    </div>
+
+                    <div>
+                        <label>4. What movie should we watch together:</label>
+                        <input type="text" name="Movie Choice" placeholder="Enter movie or genre..." required>
+                    </div>
+
+                    <div>
+                        <label>5. Leave a note for me:</label>
+                        <textarea name="Final Secret Note" rows="3" placeholder="Write anything from your heart..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%;">Send Everything to Nishant's Email 💌</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Page Navigation Helper
+        function nextPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Trigger meter animation if entering page 7
+            if(pageId === 'page7') {
+                startMeterAnimation();
+            }
+        }
+
+        // Password Authentication Gate
+        function checkPassword() {
+            const val = document.getElementById('passInput').value.trim();
+            // Accepts 07/06/2026 or variations
+            if(val === "07/06/2026" || val === "07-06-2026") {
+                showPopup("Correct! ❤️", "You remembered our first text date! Let's move to your surprise intro.");
+                setTimeout(() => {
+                    closePopup();
+                    nextPage('page2');
+                }, 1500);
+            } else {
+                showPopup("Oops! 🥺", "Hint: It's the date we first started talking (Format: 07/06/2026)");
+            }
+        }
+
+        // Custom Popup Logic
+        function showPopup(title, text) {
+            document.getElementById('popupTitle').innerText = title;
+            document.getElementById('popupText').innerText = text;
+            document.getElementById('customPopup').style.display = 'flex';
+        }
+
+        function closePopup() {
+            document.getElementById('customPopup').style.display = 'none';
+        }
+
+        // Truth or Dare Validation
+        function validateTruthDare() {
+            const ans = document.getElementById('truthAnswer').value.trim();
+            if(ans.length < 2) {
+                showPopup("Wait! 🥺", "Please answer the Truth or Dare question before proceeding!");
+                return;
+            }
+            showPopup("Challenge Accepted! 🥔✨", "Hehe, love your answer! Let's keep going.");
+            setTimeout(() => {
+                closePopup();
+                nextPage('page5');
+            }, 1500);
+        }
+
+        // Secret Box Reveal
+        function reveal(element, text) {
+            element.innerText = text;
+            element.classList.add('revealed');
+        }
+
+        // Mini Quiz Game Logic (5 Questions)
+        let currentQuizQuestion = 1;
+
+        function loadQuizQuestion() {
+            const container = document.getElementById('quizContainer');
+            if(currentQuizQuestion === 1) {
+                container.innerHTML = `
+                    <h2>Mini Quiz Game (1/5) 🧠</h2>
+                    <p><b>1) Who gets jealous more easily?</b></p>
+                    <button class="btn" onclick="handleQuiz1('me')">Me</button>
+                    <button class="btn" onclick="handleQuiz1('you')">You</button>
+                `;
+            } else if(currentQuizQuestion === 2) {
+                container.innerHTML = `
+                    <h2>Mini Quiz Game (2/5) 🧠</h2>
+                    <p><b>2) Who is the bigger overthinker?</b></p>
+                    <button class="btn" onclick="handleQuiz2('me')">Me</button>
+                    <button class="btn" onclick="handleQuiz2('you')">You</button>
+                `;
+            } else if(currentQuizQuestion === 3) {
+                container.innerHTML = `
+                    <h2>Mini Quiz Game (3/5) 🧠</h2>
+                    <p><b>3) Who flirts more?</b></p>
+                    <button class="btn" onclick="handleQuiz3('me')">Me</button>
+                    <button class="btn" onclick="handleQuiz3('you')">You</button>
+                `;
+            } else if(currentQuizQuestion === 4) {
+                container.innerHTML = `
+                    <h2>Mini Quiz Game (4/5) 🧠</h2>
+                    <p><b>4) Who is the bigger foodie?</b></p>
+                    <button class="btn" onclick="handleQuiz4()">Me</button>
+                    <button class="btn" onclick="handleQuiz4()">Me (Again)</button>
+                `;
+            } else if(currentQuizQuestion === 5) {
+                container.innerHTML = `
+                    <h2>Mini Quiz Game (5/5) 🧠</h2>
+                    <p><b>5) Who is the better liar? 👀</b></p>
+                    <button class="btn" onclick="finishQuiz()">Skip to the good part 🚀</button>
+                `;
+            }
+        }
+
+        function handleQuiz1(choice) {
+            if(choice === 'you') {
+                showPopup("Hehe... 😭😭", "Yesss i am jelly\n- imperio");
+            } else {
+                showPopup("Not quite! 😉", "It's definitely not you, it's definitely me.\n- imperio");
+            }
+            setTimeout(() => {
+                closePopup();
+                currentQuizQuestion = 2;
+                loadQuizQuestion();
+            }, 2000);
+        }
+
+        function handleQuiz2(choice) {
+            if(choice === 'me') {
+                showPopup("True story! 🥺", "Yes... and honestly, it's the reason for most of our cute little overthinks!");
+            } else {
+                showPopup("Nahh hell nooo! 🛑", "You overthink way too much, cutie!");
+            }
+            setTimeout(() => {
+                closePopup();
+                currentQuizQuestion = 3;
+                loadQuizQuestion();
+            }, 2000);
+        }
+
+        function handleQuiz3(choice) {
+            if(choice === 'you') {
+                showPopup("Oooooh! 🙈", "Muje shyy aa raha hai 🫠");
+            } else {
+                showPopup("Aha! 🥰", "Muje shyy aata hai 🫠");
+            }
+            setTimeout(() => {
+                closePopup();
+                currentQuizQuestion = 4;
+                loadQuizQuestion();
+            }, 2000);
+        }
+
+        function handleQuiz4() {
+            showPopup("Motuuuuuuuu! 🍔😂", "Caught you! You are definitely the ultimate foodie!");
+            setTimeout(() => {
+                closePopup();
+                currentQuizQuestion = 5;
+                loadQuizQuestion();
+            }, 2000);
+        }
+
+        function finishQuiz() {
+            nextPage('page7');
+        }
+
+        // Initialize Quiz on load
+        loadQuizQuestion();
+
+        // Status Meter Animation
+        function startMeterAnimation() {
+            const bar = document.getElementById('meterBar');
+            const btn = document.getElementById('meterNextBtn');
+            bar.style.width = '0%';
+            bar.innerText = '0%';
+            btn.style.display = 'none';
+
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 1;
+                if(progress <= 99.9) {
+                    bar.style.width = progress + '%';
+                    bar.innerText = progress.toFixed(1) + '% Loading...';
+                } else {
+                    clearInterval(interval);
+                    bar.style.width = '99.9%';
+                    bar.innerText = '99.9% Stalled!';
+                    showPopup("Status Report! ⏳", "Oops! It stopped at 99.9%... we aren't officially a couple with a tag yet, but what we share is something undeniably beautiful. ❤️");
+                    btn.style.display = 'block';
+                }
+            }, 30);
+        }
+
+        // Floating Background Elements
+        const heartContainer = document.getElementById('heartContainer');
+        const symbols = ['❤️', '💖', '✨', '🌸', '💕', '⭐', '💫', '🌹'];
+        
+        for (let i = 0; i < 20; i++) {
+            const span = document.createElement('span');
+            span.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            span.style.left = Math.random() * 100 + '%';
+            span.style.animationDelay = Math.random() * 5 + 's';
+            span.style.animationDuration = 5 + Math.random() * 5 + 's';
+            heartContainer.appendChild(span);
+        }
+    </script>
+</body>
+</html>
